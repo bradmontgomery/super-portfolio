@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brad Montgomery — Software Architect</title>
+<meta name="description" content="Brad Montgomery, software architect in Memphis, TN. Eleven Python, Rust, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
+<meta name="author" content="Brad Montgomery">
+<meta name="theme-color" content="#0a0705">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brad Montgomery — Software Architect">
+<meta property="og:description" content="Eleven Python, Rust, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
+<meta property="og:url" content="https://bkmontgomery.dev/">
+<meta property="og:site_name" content="bkmontgomery.dev">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brad Montgomery — Software Architect">
+<meta name="twitter:description" content="Eleven Python, Rust, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0705'/%3E%3Cg fill='none' stroke='%23c9922f' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.9 2.9M22.3 22.3l2.9 2.9M25.2 6.8l-2.9 2.9M9.7 22.3l-2.9 2.9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%232ee6c4'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/machine.css">
+</head>
+<body>
+
+<!-- ══ BOOT OVERLAY ══ purely additive; the page below is fully readable without it ══ -->
+<div id="boot" class="boot" hidden>
+  <div class="boot__inner">
+    <div class="boot__gauge" aria-hidden="true">
+      <span class="boot__needle"></span>
+    </div>
+    <pre class="boot__log" aria-hidden="true">&gt; pressurizing vessel .... OK
+&gt; brass tolerance ....... OK
+&gt; verdigris bus ......... OK
+&gt; 11 artifacts mounted</pre>
+    <button type="button" class="boot__skip" id="bootSkip">Skip intro</button>
+  </div>
+</div>
+
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="pipe" aria-hidden="true"><span class="pipe__fill" id="pipeFill"></span></div>
+
+<a class="skiplink" href="#registry">Skip to projects</a>
+
+<header class="topbar">
+  <a class="mark" href="#top">
+    <svg class="mark__gear" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="2.4">
+        <circle cx="16" cy="16" r="9"/>
+        <path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.9 2.9M22.3 22.3l2.9 2.9M25.2 6.8l-2.9 2.9M9.7 22.3l-2.9 2.9"/>
+      </g>
+      <circle cx="16" cy="16" r="3.5" fill="var(--verdigris)"/>
+    </svg>
+    <span class="mark__text">bkmontgomery<span class="mark__tld">.dev</span></span>
+  </a>
+  <nav class="topbar__nav" aria-label="Sections">
+    <a href="#registry">Projects</a>
+    <a href="#operator">About</a>
+    <a href="https://github.com/bradmontgomery">GitHub</a>
+  </nav>
+  <button type="button" class="sound" id="soundToggle" aria-pressed="false">
+    <span class="sound__icon" aria-hidden="true"></span>
+    <span class="sound__label">Sound off</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Memphis, TN &nbsp;·&nbsp; Software Architect</p>
+      <h1 class="hero__name">Brad<span class="hero__break"> </span>Montgomery</h1>
+      <p class="hero__lede">
+        I build the things that connect systems together — Python first, Rust when it
+        needs to be a single binary, and a lot of data plumbing in between. Eleven of
+        those are below, along with the numbers that show which ones people actually use.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--hot" href="#registry">See the projects</a>
+        <a class="btn" href="https://bradmontgomery.net">bradmontgomery.net</a>
+      </div>
+    </div>
+
+    <!-- ══ SIGNATURE: the boiler gauge, reading total stars ══ -->
+    <figure class="gauge" id="gauge">
+      <div class="gauge__bezel">
+        <div class="gauge__face">
+          <svg class="gauge__ticks" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <g id="tickGroup" stroke="currentColor"></g>
+            <path class="gauge__arc" d="M 26.8 150 A 85 85 0 1 1 173.2 150" fill="none"/>
+          </svg>
+          <span class="gauge__needle" id="needle"></span>
+          <span class="gauge__hub" aria-hidden="true"></span>
+          <div class="gauge__readout">
+            <span class="gauge__value" id="starCount">607</span>
+            <span class="gauge__unit">stars</span>
+          </div>
+        </div>
+        <span class="gauge__glass" aria-hidden="true"></span>
+      </div>
+      <figcaption class="gauge__caption">
+        Total GitHub stars across the eleven featured projects
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ══════════ TELEMETRY ══════════ -->
+  <section class="telemetry" aria-label="Statistics">
+    <dl class="plates">
+      <div class="plate"><dt>Forks</dt><dd data-count="75">75</dd></div>
+      <div class="plate"><dt>Public repos</dt><dd data-count="64">64</dd></div>
+      <div class="plate"><dt>Followers</dt><dd data-count="221">221</dd></div>
+      <div class="plate"><dt>Featured span</dt><dd class="plate__span">2012&ndash;2026</dd></div>
+    </dl>
+    <p class="stamp">Readings taken August 2026</p>
+  </section>
+
+  <!-- ══════════ REGISTRY ══════════ -->
+  <section class="registry" id="registry">
+    <header class="sechead">
+      <h2>Registry</h2>
+      <p class="sechead__note">Eleven projects, oldest still running since 2012.</p>
+    </header>
+
+    <!-- comedic beat: a repo whose entire README is the word "Yes." -->
+    <article class="lamp">
+      <div class="lamp__bulb" aria-hidden="true"><span></span></div>
+      <div class="lamp__body">
+        <p class="lamp__q">Does Brad still have a job?</p>
+        <p class="lamp__a">Yes.</p>
+        <p class="lamp__meta">
+          A whole domain, a Makefile, and a one-word README. It has been correct every
+          day since November 2025.
+        </p>
+        <div class="lamp__links">
+          <a class="btn btn--sm btn--hot" href="https://doesbradstillhaveajob.com">doesbradstillhaveajob.com</a>
+          <a class="btn btn--sm" href="https://github.com/bradmontgomery/doesbradstillhaveajob">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by tag">
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All 10</button>
+      <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
+      <button type="button" class="chip" data-filter="rust" aria-pressed="false">Rust</button>
+      <button type="button" class="chip" data-filter="javascript" aria-pressed="false">JavaScript</button>
+      <button type="button" class="chip" data-filter="django" aria-pressed="false">Django</button>
+      <button type="button" class="chip" data-filter="pypi" aria-pressed="false">On PyPI</button>
+      <button type="button" class="chip" data-filter="live" aria-pressed="false">Live demo</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card card--flag" data-tags="python django pypi" data-stars="408">
+        <div class="card__top">
+          <span class="card__forged">Forged 2014</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/django-querycount">django-querycount</a></h3>
+        <p class="card__desc">Middleware that prints the number of database queries to Django's runserver console, colour-coded by threshold, so an N+1 problem announces itself while you work.</p>
+        <ul class="card__tags"><li>django</li><li>database</li><li>debugging</li></ul>
+        <div class="card__install">
+          <code>pip install django-querycount</code>
+          <button type="button" class="copy" data-copy="pip install django-querycount">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>408</b> stars</span>
+          <span class="stat stat--fork"><b>34</b> forks</span>
+        </div>
+      </article>
+
+      <article class="card" data-tags="python django pypi" data-stars="93">
+        <div class="card__top">
+          <span class="card__forged">Forged 2012</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/django-redis-metrics">django-redis-metrics</a></h3>
+        <p class="card__desc">Name a metric — "Downloads", "New Users" — and record it. Redis stores every count at second, minute, hour, day, week, month, and year granularity so you can zoom out without re-instrumenting.</p>
+        <ul class="card__tags"><li>django</li><li>redis</li><li>metrics</li></ul>
+        <div class="card__install">
+          <code>pip install django-redis-metrics</code>
+          <button type="button" class="copy" data-copy="pip install django-redis-metrics">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>93</b> stars</span>
+          <span class="stat stat--fork"><b>22</b> forks</span>
+          <a class="card__link" href="http://django-redis-metrics.readthedocs.io">Docs</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="python pypi" data-stars="56">
+        <div class="card__top">
+          <span class="card__forged">Forged 2016</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/word2html">word2html</a></h3>
+        <p class="card__desc">Point it at a .docx and get decent HTML back. Started as a joke about a chore done too many times; now the most-forked thing here.</p>
+        <ul class="card__tags"><li>pypandoc</li><li>html</li><li>documents</li></ul>
+        <div class="card__install">
+          <code>uvx word2html doc.docx</code>
+          <button type="button" class="copy" data-copy="uvx word2html doc.docx">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>56</b> stars</span>
+          <span class="stat stat--fork"><b>12</b> forks</span>
+        </div>
+      </article>
+
+      <article class="card" data-tags="python django pypi" data-stars="43">
+        <div class="card__top">
+          <span class="card__forged">Forged 2012</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/django-rainbowtests">django-rainbowtests</a></h3>
+        <p class="card__desc">A custom Django test runner that gives you <em>really</em> colourful test output. Failures stop being a wall of grey.</p>
+        <ul class="card__tags"><li>django</li><li>testing</li><li>color</li></ul>
+        <div class="card__install">
+          <code>pip install django-rainbowtests</code>
+          <button type="button" class="copy" data-copy="pip install django-rainbowtests">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>43</b> stars</span>
+          <span class="stat stat--fork"><b>6</b> forks</span>
+        </div>
+      </article>
+
+      <article class="card" data-tags="rust live" data-stars="4">
+        <div class="card__top">
+          <span class="card__forged">Forged 2026</span>
+          <span class="card__lang" data-lang="rust">Rust</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/claude-usage">claude-usage</a></h3>
+        <p class="card__desc">A terminal dashboard for Claude Code sessions. A SessionEnd hook appends one JSON record per session to a local log; the CLI renders daily cost bars and a session table. Native binaries, no runtime required.</p>
+        <ul class="card__tags"><li>ai</li><li>claude-code</li><li>cli</li></ul>
+        <div class="card__install">
+          <code>curl -fsSL .../install.sh | bash</code>
+          <button type="button" class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/bradmontgomery/claude-usage/main/install.sh | bash">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>4</b> stars</span>
+          <a class="card__link" href="https://bradmontgomery.net/claude-usage/">Site</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="python pypi" data-stars="3">
+        <div class="card__top">
+          <span class="card__forged">Forged 2013</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/python-ninethreesix">python-ninethreesix</a></h3>
+        <p class="card__desc">Password generation by the rules of xkcd 936 — a few common words beat one mangled one. Ships a CLI: run it, get <code>wrench-fair-fascia</code>.</p>
+        <ul class="card__tags"><li>password</li><li>generator</li><li>xkcd</li></ul>
+        <div class="card__install">
+          <code>uvx --from python-ninethreesix ninethreesix</code>
+          <button type="button" class="copy" data-copy="uvx --from python-ninethreesix ninethreesix">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>3</b> stars</span>
+          <span class="stat stat--fork"><b>1</b> fork</span>
+        </div>
+      </article>
+
+      <article class="card" data-tags="python" data-stars="0">
+        <div class="card__top">
+          <span class="card__forged">Forged 2025</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/streben">streben</a></h3>
+        <p class="card__desc">A cycling data app that runs on your own machine. Syncs Strava over OAuth, imports Garmin .fit files, and charts power, heart rate, and cadence. No socials, no signups — the database is a local SQLite file.</p>
+        <ul class="card__tags"><li>garmin</li><li>strava</li><li>fitness</li></ul>
+        <div class="card__install">
+          <code>uv run uvicorn app.main:app</code>
+          <button type="button" class="copy" data-copy="uv run uvicorn app.main:app --port 8000">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>0</b> stars</span>
+        </div>
+      </article>
+
+      <article class="card" data-tags="python live" data-stars="0">
+        <div class="card__top">
+          <span class="card__forged">Forged 2026</span>
+          <span class="card__lang" data-lang="python">Python</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/site">site</a></h3>
+        <p class="card__desc">A static site generator built for one person's requirements: Markdown in, Jinja templates, the same URLs as the blog it replaced, and a single command to publish to GitHub Pages. Written because learning Hugo sounded like more work.</p>
+        <ul class="card__tags"><li>markdown</li><li>jinja</li><li>static-site</li></ul>
+        <div class="card__install">
+          <code>uvx --from git+https://github.com/bradmontgomery/site site</code>
+          <button type="button" class="copy" data-copy="uvx --from git+https://github.com/bradmontgomery/site site">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>0</b> stars</span>
+          <a class="card__link" href="https://bradmontgomery.net/site/">Site</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="rust live" data-stars="0">
+        <div class="card__top">
+          <span class="card__forged">Forged 2018</span>
+          <span class="card__lang" data-lang="rust">Rust</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/puttr">puttr</a></h3>
+        <p class="card__desc">Send it a PUT request with a <code>content</code> key and it writes the value to a file, filed by year-month with a timestamp. The extension comes from your Content-Type header. Also answers to sendme.computer.</p>
+        <ul class="card__tags"><li>http</li><li>storage</li><li>silly</li></ul>
+        <div class="card__install">
+          <code>cargo build --release</code>
+          <button type="button" class="copy" data-copy="cargo build --release">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>0</b> stars</span>
+          <a class="card__link" href="http://bradmontgomery.net/puttr/">Site</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="javascript live" data-stars="0">
+        <div class="card__top">
+          <span class="card__forged">Forged 2020</span>
+          <span class="card__lang" data-lang="javascript">JavaScript</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/w-kg">w-kg</a></h3>
+        <p class="card__desc">Cycling calculators. Enter your body weight to get power targets for each watts-per-kilogram zone, or a ride duration and workload to get a fuelling plan. Escaped from a CodePen.</p>
+        <ul class="card__tags"><li>cycling</li><li>calculator</li><li>github-pages</li></ul>
+        <div class="card__install">
+          <code>npm run dev</code>
+          <button type="button" class="copy" data-copy="npm run dev">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>0</b> stars</span>
+          <a class="card__link" href="https://bradmontgomery.github.io/w-kg/">Try it</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="grid__empty" id="gridEmpty" hidden>No projects carry that tag.</p>
+  </section>
+
+  <!-- ══════════ OPERATOR ══════════ -->
+  <section class="operator" id="operator">
+    <header class="sechead">
+      <h2>Operator</h2>
+      <p class="sechead__note">He/him &nbsp;·&nbsp; Memphis, Tennessee</p>
+    </header>
+
+    <div class="operator__body">
+      <div class="operator__prose">
+        <p>
+          Years as a software engineer across several domains, a few more as an
+          engineering manager, and more recently a software architect in financial
+          services. Python is the default; the rest gets picked to fit the problem.
+        </p>
+        <p>
+          The through-line is data — pipelines, lakes, warehouses, and the unglamorous
+          work of making systems agree with each other. Cloud since cloud was a thing.
+          These days a lot of attention goes to LLMs and what people are actually doing
+          with them.
+        </p>
+        <p>
+          Part-time, I teach programming, AI, and technical skills at
+          <a href="https://tech901.org">Tech901</a>. Formerly a Certified SAFe 6.0
+          Architect. Off-hours it is mostly bicycles.
+        </p>
+      </div>
+
+      <dl class="specs">
+        <div><dt>Language of choice</dt><dd>Python</dd></div>
+        <div><dt>Also fluent in</dt><dd>Rust, JavaScript, SQL</dd></div>
+        <div><dt>Domain</dt><dd>Data engineering &amp; architecture</dd></div>
+        <div><dt>Teaching</dt><dd>Tech901, Memphis</dd></div>
+        <div><dt>On GitHub since</dt><dd>July 2009</dd></div>
+      </dl>
+    </div>
+
+    <div class="sideshow">
+      <p class="sideshow__label">Other things that exist</p>
+      <ul>
+        <li><a href="https://doesbradstillhaveajob.com">doesbradstillhaveajob.com</a></li>
+        <li><a href="https://robot-overlord.news">robot-overlord.news</a></li>
+        <li><a href="https://brad.tips">brad.tips</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__links">
+    <a href="https://github.com/bradmontgomery">GitHub</a>
+    <a href="https://bradmontgomery.net">bradmontgomery.net</a>
+    <a href="https://tech901.org">Tech901</a>
+  </div>
+  <p class="footer__note">
+    Contact details are on <a href="https://bradmontgomery.net">bradmontgomery.net</a>.
+    Project figures pulled from the GitHub API, August 2026.
+  </p>
+  <p class="footer__mark">bkmontgomery.dev</p>
+</footer>
+
+<script src="js/machine.js" defer></script>
+</body>
+</html>
