@@ -589,6 +589,7 @@ main { position: relative; z-index: 1; }
 .card__lang[data-lang="python"]     { color: #6ea8dc; }
 .card__lang[data-lang="rust"]       { color: #ff8b52; }
 .card__lang[data-lang="javascript"] { color: #e6c94a; }
+.card__lang[data-lang="go"]         { color: #00add8; }
 
 .card__name { margin: 0 0 .55rem; font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
 .card__name a { color: var(--filament); text-decoration: none; }

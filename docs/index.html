@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brad Montgomery — Software Architect</title>
-<meta name="description" content="Brad Montgomery, software architect in Memphis, TN. Eleven Python, Rust, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
+<meta name="description" content="Brad Montgomery, software architect in Memphis, TN. Twelve Python, Rust, Go, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
 <meta name="author" content="Brad Montgomery">
 <meta name="theme-color" content="#0a0705">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Brad Montgomery — Software Architect">
-<meta property="og:description" content="Eleven Python, Rust, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
+<meta property="og:description" content="Twelve Python, Rust, Go, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
 <meta property="og:url" content="https://bkmontgomery.dev/">
 <meta property="og:site_name" content="bkmontgomery.dev">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Brad Montgomery — Software Architect">
-<meta name="twitter:description" content="Eleven Python, Rust, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
+<meta name="twitter:description" content="Twelve Python, Rust, Go, and JavaScript projects — Django tooling, static site generators, and a few silly experiments.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0705'/%3E%3Cg fill='none' stroke='%23c9922f' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.9 2.9M22.3 22.3l2.9 2.9M25.2 6.8l-2.9 2.9M9.7 22.3l-2.9 2.9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%232ee6c4'/%3E%3C/svg%3E">
 
@@ -35,7 +35,7 @@
     <pre class="boot__log" aria-hidden="true">&gt; pressurizing vessel .... OK
 &gt; brass tolerance ....... OK
 &gt; verdigris bus ......... OK
-&gt; 11 artifacts mounted</pre>
+&gt; 12 artifacts mounted</pre>
     <button type="button" class="boot__skip" id="bootSkip">Skip intro</button>
   </div>
 </div>
@@ -77,8 +77,8 @@
       <p class="eyebrow">Memphis, TN &nbsp;·&nbsp; Software Architect</p>
       <h1 class="hero__name">Brad<span class="hero__break"> </span>Montgomery</h1>
       <p class="hero__lede">
-        I build the things that connect systems together — Python first, Rust when it
-        needs to be a single binary, and a lot of data plumbing in between. Eleven of
+        I build the things that connect systems together — Python first, Rust or Go when it
+        needs to be a single binary, and a lot of data plumbing in between. Twelve of
         those are below, along with the numbers that show which ones people actually use.
       </p>
       <div class="hero__actions">
@@ -98,14 +98,14 @@
           <span class="gauge__needle" id="needle"></span>
           <span class="gauge__hub" aria-hidden="true"></span>
           <div class="gauge__readout">
-            <span class="gauge__value" id="starCount">607</span>
+            <span class="gauge__value" id="starCount">605</span>
             <span class="gauge__unit">stars</span>
           </div>
         </div>
         <span class="gauge__glass" aria-hidden="true"></span>
       </div>
       <figcaption class="gauge__caption">
-        Total GitHub stars across the eleven featured projects
+        Total GitHub stars across the twelve featured projects
       </figcaption>
     </figure>
   </section>
@@ -114,18 +114,18 @@
   <section class="telemetry" aria-label="Statistics">
     <dl class="plates">
       <div class="plate"><dt>Forks</dt><dd data-count="75">75</dd></div>
-      <div class="plate"><dt>Public repos</dt><dd data-count="64">64</dd></div>
-      <div class="plate"><dt>Followers</dt><dd data-count="221">221</dd></div>
+      <div class="plate"><dt>Public repos</dt><dd data-count="65">65</dd></div>
+      <div class="plate"><dt>Followers</dt><dd data-count="217">217</dd></div>
       <div class="plate"><dt>Featured span</dt><dd class="plate__span">2012&ndash;2026</dd></div>
     </dl>
-    <p class="stamp">Readings taken August 2026</p>
+    <p class="stamp">Readings taken November 2026</p>
   </section>
 
   <!-- ══════════ REGISTRY ══════════ -->
   <section class="registry" id="registry">
     <header class="sechead">
       <h2>Registry</h2>
-      <p class="sechead__note">Eleven projects, oldest still running since 2012.</p>
+      <p class="sechead__note">Twelve projects, oldest still running since 2012.</p>
     </header>
 
     <!-- comedic beat: a repo whose entire README is the word "Yes." -->
@@ -146,9 +146,10 @@
     </article>
 
     <div class="filters" id="filters" role="group" aria-label="Filter projects by tag">
-      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All 10</button>
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All 11</button>
       <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
       <button type="button" class="chip" data-filter="rust" aria-pressed="false">Rust</button>
+      <button type="button" class="chip" data-filter="go" aria-pressed="false">Go</button>
       <button type="button" class="chip" data-filter="javascript" aria-pressed="false">JavaScript</button>
       <button type="button" class="chip" data-filter="django" aria-pressed="false">Django</button>
       <button type="button" class="chip" data-filter="pypi" aria-pressed="false">On PyPI</button>
@@ -157,7 +158,7 @@
 
     <div class="grid" id="grid">
 
-      <article class="card card--flag" data-tags="python django pypi" data-stars="408">
+      <article class="card card--flag" data-tags="python django pypi" data-stars="407">
         <div class="card__top">
           <span class="card__forged">Forged 2014</span>
           <span class="card__lang" data-lang="python">Python</span>
@@ -170,12 +171,12 @@
           <button type="button" class="copy" data-copy="pip install django-querycount">Copy</button>
         </div>
         <div class="card__meta">
-          <span class="stat stat--star"><b>408</b> stars</span>
+          <span class="stat stat--star"><b>407</b> stars</span>
           <span class="stat stat--fork"><b>34</b> forks</span>
         </div>
       </article>
 
-      <article class="card" data-tags="python django pypi" data-stars="93">
+      <article class="card" data-tags="python django pypi" data-stars="92">
         <div class="card__top">
           <span class="card__forged">Forged 2012</span>
           <span class="card__lang" data-lang="python">Python</span>
@@ -188,7 +189,7 @@
           <button type="button" class="copy" data-copy="pip install django-redis-metrics">Copy</button>
         </div>
         <div class="card__meta">
-          <span class="stat stat--star"><b>93</b> stars</span>
+          <span class="stat stat--star"><b>92</b> stars</span>
           <span class="stat stat--fork"><b>22</b> forks</span>
           <a class="card__link" href="http://django-redis-metrics.readthedocs.io">Docs</a>
         </div>
@@ -230,7 +231,7 @@
         </div>
       </article>
 
-      <article class="card" data-tags="rust live" data-stars="4">
+      <article class="card" data-tags="rust live" data-stars="3">
         <div class="card__top">
           <span class="card__forged">Forged 2026</span>
           <span class="card__lang" data-lang="rust">Rust</span>
@@ -243,7 +244,7 @@
           <button type="button" class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/bradmontgomery/claude-usage/main/install.sh | bash">Copy</button>
         </div>
         <div class="card__meta">
-          <span class="stat stat--star"><b>4</b> stars</span>
+          <span class="stat stat--star"><b>3</b> stars</span>
           <a class="card__link" href="https://bradmontgomery.net/claude-usage/">Site</a>
         </div>
       </article>
@@ -263,6 +264,24 @@
         <div class="card__meta">
           <span class="stat stat--star"><b>3</b> stars</span>
           <span class="stat stat--fork"><b>1</b> fork</span>
+        </div>
+      </article>
+
+      <article class="card" data-tags="go live" data-stars="1">
+        <div class="card__top">
+          <span class="card__forged">Forged 2026</span>
+          <span class="card__lang" data-lang="go">Go</span>
+        </div>
+        <h3 class="card__name"><a href="https://github.com/bradmontgomery/robot-overlord-news">robot-overlord-news</a></h3>
+        <p class="card__desc">An AI news reader. A LangChain agent gathers articles into SQLite; a single Go binary with embedded templates serves them, no build step. Daily briefings, topic filters, RSS, and a hands-free presentation mode.</p>
+        <ul class="card__tags"><li>ai</li><li>go</li><li>rss</li></ul>
+        <div class="card__install">
+          <code>make build</code>
+          <button type="button" class="copy" data-copy="cd web &amp;&amp; go build -o news_site .">Copy</button>
+        </div>
+        <div class="card__meta">
+          <span class="stat stat--star"><b>1</b> star</span>
+          <a class="card__link" href="https://robot-overlord.news/">Site</a>
         </div>
       </article>
 
@@ -358,8 +377,8 @@
         <p>
           The through-line is data — pipelines, lakes, warehouses, and the unglamorous
           work of making systems agree with each other. Cloud since cloud was a thing.
-          These days a lot of attention goes to LLMs and what people are actually doing
-          with them.
+          These days a lot of that attention goes to AI — building with it, and wiring it
+          into the systems people already depend on.
         </p>
         <p>
           Part-time, I teach programming, AI, and technical skills at
@@ -371,7 +390,7 @@
       <dl class="specs">
         <div><dt>Language of choice</dt><dd>Python</dd></div>
         <div><dt>Also fluent in</dt><dd>Rust, JavaScript, SQL</dd></div>
-        <div><dt>Domain</dt><dd>Data engineering &amp; architecture</dd></div>
+        <div><dt>Domain</dt><dd>Data engineering &amp; architecture, AI engineering</dd></div>
         <div><dt>Teaching</dt><dd>Tech901, Memphis</dd></div>
         <div><dt>On GitHub since</dt><dd>July 2009</dd></div>
       </dl>
@@ -397,7 +416,7 @@
   </div>
   <p class="footer__note">
     Contact details are on <a href="https://bradmontgomery.net">bradmontgomery.net</a>.
-    Project figures pulled from the GitHub API, August 2026.
+    Project figures pulled from the GitHub API, November 2026.
   </p>
   <p class="footer__mark">bkmontgomery.dev</p>
 </footer>
