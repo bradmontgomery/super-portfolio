@@ -18,6 +18,9 @@ Read the README.md file and look the "Featured projects" sections to understand 
 
 Use the `gh` cli tool to fetch information about each project.
 
+Use `/add-featured-project <repo-url>` to feature a new repo, and `/refresh-github-metrics` to update the
+GitHub numbers. Both finish with `.claude/skills/add-featured-project/scripts/check_portfolio.py`.
+
 ## Rules
 
 * Keep it mobile-friendly
