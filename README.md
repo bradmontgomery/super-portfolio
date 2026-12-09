@@ -17,3 +17,4 @@ Idea: Let's just take some of the personal projects that I think are intersting 
 - https://github.com/bradmontgomery/django-rainbowtests
 - https://github.com/bradmontgomery/django-querycount
 - https://github.com/bradmontgomery/robot-overlord-news
+- https://github.com/bradmontgomery/spy-driver

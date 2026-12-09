@@ -651,6 +651,7 @@ main { position: relative; z-index: 1; }
 .stat--star::before { content: "★"; color: var(--brass); }
 .stat--fork::before { content: "⑂"; color: var(--brass); }
 .card__link { position: relative; z-index: 1; margin-left: auto; }
+.card__link + .card__link { margin-left: 0; }
 
 /* unscoped so it can also retire the .lamp banner while a filter is active */
 .is-hidden { display: none; }
