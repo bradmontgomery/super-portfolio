@@ -128,7 +128,7 @@
 
   /* ─── 3. Gauge: ticks, needle, counter ────────────────────── */
 
-  var STARS = 605, SCALE = 700, SPAN = 240, START = -120;
+  var STARS = 607, SCALE = 700, SPAN = 240, START = -120;
 
   var tickGroup = document.getElementById('tickGroup');
   if (tickGroup) {
